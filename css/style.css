@@ -1,0 +1,468 @@
+@charset "UTF-8";
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Shippori+Mincho+B1:wght@400;600;700&display=swap');
+
+body {
+  background-color: rgb(224, 221, 214);
+}
+
+
+
+img {
+    width: 100%;
+    object-fit: cover;
+}
+
+header {
+    display: flex;
+    padding: 10px 30px;
+    justify-content: space-between;
+  
+}
+
+.navi {
+    display: flex;
+}
+
+.navi li {
+    list-style: none;
+    margin-right: 20px;
+
+}
+
+.navi li a {
+    text-decoration: none;
+    color: black;
+}
+
+.navi li a:hover {
+  opacity: 0.5;
+  transition: all 0.3s;
+}
+
+h1 {
+    font-size: 18px;
+}
+
+.top {
+  position: relative;
+  height: calc(100vh - 80px);
+  overflow: hidden;
+  
+    
+}
+.main-img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+}
+
+.main-img li img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+ 
+}
+
+.main-img li {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  animation: top 15s infinite;
+  list-style: none;
+
+}
+.main-img li:nth-child(1) {
+  animation-delay: 0s;
+}
+
+/*
+2枚目の画像のアニメーション実行タイミングを設定
+「animation-delay: 5s;」で5秒後に実行
+*/
+.main-img li:nth-child(2) {
+  animation-delay: 5s;
+}
+
+/*
+3枚目の画像のアニメーション実行タイミングを設定
+「animation-delay: 10s;」で10秒後に実行
+*/
+.main-img li:nth-child(3) {
+  animation-delay: 10s;
+}
+
+@keyframes top {
+  0% {
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  45% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.wrapper {
+    padding: 5px 80px;
+}
+
+h2 {
+    text-align: center;
+    margin-top: 50px;
+    margin-bottom: 30px;
+  
+}
+.about-content {
+    display: flex;
+}
+
+.left {
+    width: 50%;
+
+}
+
+
+
+.right {
+    width: 50%;
+   margin-left: 150px;
+}
+
+.text {
+    margin-top: 50px;
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.text p {
+    padding: 10px;
+
+}
+
+.row {
+  display: flex;
+  margin: 0 25px;
+}
+
+
+.row a {
+  text-decoration: none;
+  color: black;
+}
+
+
+.unit-left {
+  width: 50%;
+  margin-right: 20px;
+}
+
+.unit-right {
+  width: 50%;
+  margin-left: 20px;
+}
+
+.accessories {
+  padding-top: 300px;
+
+}
+
+.unit {
+  width: 80%;
+  margin: 0 auto;
+  text-align: center;
+  padding-bottom: 70px;
+}
+
+
+.unit {
+  animation: unit 1s ease 0s 1 forwards;
+}
+
+/*
+アニメーション処理
+
+最初は「transform: scale(0.1);」で要素を小さくした状態で、「opacity: 0;」で非表示にしておく
+0.5秒かけて要素を表示させながら元のサイズへ戻す
+*/
+@keyframes unit {
+  0% {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.background-img {
+  width: 100%;
+  height: 100%;
+  background-image :linear-gradient(rgba(231, 226, 226, 0.4), rgba(0,0,0,0.4)),url("https://images.unsplash.com/photo-1590372648787-fa5a935c2c40?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+  background-size: cover;
+  background-position: center;
+  position: relative;
+/*   スクロールしたときに背景画像が固定される */
+  background-attachment: fixed;
+  
+}
+
+.background-img .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.6); /* 背景だけ透過 */
+  pointer-events: none; /* クリック操作を邪魔しない */
+}
+
+
+
+
+.slide-items {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.slide-items img {
+  width: 100%;
+  object-fit: cover;
+  height: 200px;
+}
+
+.slide-items {
+  overflow: hidden;
+  display: flex;
+  width: 100%;
+
+}
+
+.slide-items li {
+    list-style: none;
+    margin-left: 20px;
+}
+
+.pictures {
+  padding-top: 40px;
+}
+
+.map {
+    width: 70%;
+    margin: 0 auto;
+}
+
+.map iframe {
+    width: 100%;
+}
+
+.map p {
+    font-size: 13px;
+    text-align: center;
+}
+
+#sns {
+    text-align: center;
+    margin-top: 10px;
+}
+
+#sns a{
+  color: grey;
+  padding-left: 10px;
+}
+
+#sns span {
+  width: 50px;
+}
+
+#sns h2 {
+  margin-top: 40px;
+
+}
+
+
+.page {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 20px;
+  justify-content: center;
+}
+
+.group {
+  width: 20%;
+  margin: 15px;
+  justify-content: center;
+}
+
+.group p {
+  font-size: 12px;
+  line-height: 7px;
+}
+
+.group img {
+  height: 150px;
+
+}
+
+
+footer p {
+  text-align: center;
+  font-size: 10px;
+  margin-top: 30px;
+
+}
+
+.gourmet a:hover {
+  opacity: 0.5;
+  transition: all 0.4s;
+}
+
+.accessories a:hover {
+  opacity: 0.5;
+  transition: all 0.4s;
+}
+
+.experience a:hover {
+  opacity: 0.5;
+  transition: all 0.4s;
+}
+:root {
+  --font-display: "Cormorant Garamond", serif;
+  --font-ja: "Shippori Mincho B1", serif;
+  --base: #f7f1e7;
+  --ink: #3c332b;
+  --blue: #4b9aaa;
+  --green: #7f906c;
+  --terra: #b86f4d;
+  --stone: #d8c7a7;
+}
+
+body {
+  font-family: var(--font-ja);
+  color: var(--ink);
+  background: var(--base);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-ja);
+}
+
+header {
+  position: relative;
+  align-items: center;
+}
+
+header::after {
+  content: "";
+  position: absolute;
+  left: 30px;
+  right: 30px;
+  bottom: 0;
+  height: 8px;
+  background: linear-gradient(90deg, var(--blue), var(--stone), var(--terra), var(--green));
+  clip-path: polygon(0 60%, 12% 10%, 27% 70%, 43% 20%, 60% 80%, 76% 25%, 100% 62%, 100% 100%, 0 100%);
+}
+
+
+
+h2::after {
+  content: "";
+  display: block;
+  width: 90px;
+  height: 8px;
+  margin: 10px auto 0;
+  background: linear-gradient(90deg, var(--blue), var(--stone), var(--terra), var(--green));
+  clip-path: polygon(0 55%, 20% 0, 42% 70%, 65% 15%, 100% 60%, 100% 100%, 0 100%);
+}
+
+.unit {
+  position: relative;
+}
+
+
+.unit img {
+  display: block;
+}
+
+@media(max-width:1000px) {
+
+  .wrapper {
+    padding: 5px 20px;
+}
+
+.about-content {
+  flex-direction: column;
+}
+
+.left {
+  width: 100%;
+}
+
+.right {
+  width: 100%;
+  margin-left: 0px;
+}
+
+.row {
+  flex-direction: column;
+}
+
+.unit-left {
+  width: 100%;
+  margin-right: 0;
+}
+
+.unit-right {
+  width: 100%;
+  margin-left: 0;
+}
+
+.accessories {
+  padding-top: 0;
+}
+
+
+.slide-items img {
+  height: 200px;
+}
+
+.map {
+  width: 100%;
+}
+
+.slide-items li {
+  margin-left: 0;
+}
+
+
+.top {
+  height: calc(50vh - 80px);
+}
+
+.right img {
+  height: 50vh;
+}
+
+
+
+}
